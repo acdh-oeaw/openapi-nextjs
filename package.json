@@ -1,24 +1,16 @@
 {
+	"$schema": "https://www.schemastore.org/package.json",
 	"private": true,
 	"license": "MIT",
 	"type": "module",
-	"devEngines": {
-		"runtime": {
-			"name": "node",
-			"version": "^26",
-			"onFail": "download"
-		}
-	},
-	"packageManager": "pnpm@10.24.0",
 	"scripts": {
 		"build": "turbo run build",
 		"ci:release": "changeset publish",
-		"ci:version": "changeset version && oxfmt --write \"**/CHANGELOG.md\"",
+		"ci:version": "changeset version",
 		"format:check": "oxfmt --check .",
 		"format:fix": "oxfmt --write .",
-		"lint:check": "turbo run lint:check",
-		"lint:fix": "turbo run lint:fix",
-		"prepare": "is-in-ci || lefthook install",
+		"lint:check": "oxlint .",
+		"lint:fix": "oxlint --fix .",
 		"test": "turbo run test",
 		"test:e2e": "turbo run test:e2e",
 		"test:e2e:install": "playwright install --with-deps",
@@ -28,14 +20,24 @@
 		"@changesets/changelog-github": "catalog:",
 		"@changesets/cli": "catalog:",
 		"@playwright/test": "catalog:",
-		"is-in-ci": "catalog:",
 		"lefthook": "catalog:",
-		"node": "catalog:",
 		"npm-run-all2": "catalog:",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
 		"turbo": "catalog:",
 		"typescript": "catalog:"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.29.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "26.x",
+			"onFail": "download"
+		}
 	}
 }

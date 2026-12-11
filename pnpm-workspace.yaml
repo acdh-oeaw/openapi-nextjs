@@ -7,45 +7,45 @@ catalog:
   "@acdh-oeaw/tsconfig": ^1.5.1
   "@acdh-oeaw/tsconfig-lib": ^1.3.0
   "@arethetypeswrong/core": ^0.18.5
-  "@changesets/changelog-github": ^1.0.1
-  "@changesets/cli": ^3.0.3
-  "@playwright/test": ^1.65.1
-  "@scalar/nextjs-api-reference": ^0.12.22
+  "@changesets/changelog-github": ^2.0.1
+  "@changesets/cli": ^3.1.0
+  "@playwright/test": ^1.65.2
+  "@scalar/nextjs-api-reference": ^0.12.28
   "@scalar/openapi-types": ^0.9.10
   "@tailwindcss/postcss": ^4.3.5
   "@types/json-schema": ^7.0.15
-  "@types/node": ^26.6.6
-  "@types/react": ^19.3.0
+  "@types/node": ^26.6.12
+  "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
-  "@valibot/to-json-schema": ^1.8.0
+  "@valibot/to-json-schema": ^1.8.1
   is-in-ci: ^2.0.0
-  lefthook: ^2.2.2
-  next: ^16.4.6
-  node: runtime:^26.0.0
+  lefthook: ^2.3.2
+  next: ^16.5.1
   npm-run-all2: ^9.1.0
-  oxfmt: ^0.80.0
-  oxlint: ^1.95.0
-  oxlint-tsgolint: ^7.0.2008
+  oxfmt: ^0.82.0
+  oxlint: ^1.97.0
+  oxlint-tsgolint: ^7.0.2009
   react: ^19.3.1
   react-dom: ^19.3.1
   tailwindcss: ^4.3.5
-  tsdown: ^0.23.7
+  tsdown: ^0.23.9
   tsx: ^4.23.15
-  turbo: ^2.11.13
+  turbo: ^2.11.14
   typescript: ^7.0.2
-  valibot: ^1.5.0
+  valibot: ^1.6.0
 
 catalogMode: strict
 
+# https://pnpm.io/settings#enginestrict
+engineStrict: true
+
 cleanupUnusedCatalogs: true
 
-onlyBuiltDependencies:
-  - "@tailwindcss/oxide"
-  - esbuild
-  - lefthook
-  - node
-  - sharp
-  - unrs-resolver
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lefthook: true
+  sharp: true
 
 shellEmulator: true
 
