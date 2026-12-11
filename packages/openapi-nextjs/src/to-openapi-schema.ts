@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-explicit-any */
-
 import type { OpenAPIV3_1 } from "@scalar/openapi-types";
 import { toJsonSchema } from "@valibot/to-json-schema";
 import type * as v from "valibot";
@@ -20,10 +18,8 @@ export function toOpenApiPathParamsSchema<
 		params.push({
 			name,
 			in: "path",
-			// oxlint-disable-next-line typescript/no-unsafe-assignment
 			description,
 			required: Boolean(jsonSchema.required?.includes(name)),
-			// oxlint-disable-next-line typescript/no-unsafe-assignment
 			schema: property,
 		});
 	}
@@ -45,10 +41,8 @@ export function toOpenApiSearchParamsSchema<
 		searchParams.push({
 			name,
 			in: "query",
-			// oxlint-disable-next-line typescript/no-unsafe-assignment
 			description,
 			required: Boolean(jsonSchema.required?.includes(name)),
-			// oxlint-disable-next-line typescript/no-unsafe-assignment
 			schema: property,
 		});
 	}

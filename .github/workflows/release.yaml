@@ -20,33 +20,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      # Installs pnpm and the node.js version from `devEngines.runtime`.
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          node-version: 26.x
-          cache: pnpm
-
-      # Ensure `npm` 11.5.1 or later is installed (which is needed for trusted publishing).
-      - name: Update npm
-        run: npm install -g npm@latest
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        env:
-          LEFTHOOK: "0"
+          cache: true
+          require-lockfile: true
 
       - name: Create release pull request or publish to NPM
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          commit: "build: version package"
-          title: "build: release new package version"
-          version: pnpm run ci:version
-          publish: pnpm run ci:release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+          commit-message: "build: version package"
+          pr-title: "build: release new package version"
+          version-script: pnpm run ci:version
+          publish-script: pnpm run ci:release

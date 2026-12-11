@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server.js";
 
 type MaybePromise<T> = T | Promise<T>;
 
-// oxlint-disable-next-line typescript/no-explicit-any
 export type NextRouteHandler = (request: NextRequest, context: any) => MaybePromise<Response>;
 
 export interface OpenApiMetadata {

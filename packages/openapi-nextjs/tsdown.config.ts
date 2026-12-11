@@ -1,7 +1,9 @@
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
-	attw: true,
+	attw: {
+		level: "error",
+	},
 	clean: true,
 	dts: true,
 	entry: "./src/index.ts",
