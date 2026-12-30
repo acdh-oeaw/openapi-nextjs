@@ -1,5 +1,13 @@
 # @acdh-oeaw/openapi-nextjs
 
+## 0.0.5
+
+### Patch Changes
+
+- [#13](https://github.com/acdh-oeaw/openapi-nextjs/pull/13)
+  [`5c57caa`](https://github.com/acdh-oeaw/openapi-nextjs/commit/5c57caaa3d712db78131c64382c203b959a5b382)
+  Thanks [@stefanprobst](https://github.com/stefanprobst)! - include readme in published package
+
 ## 0.0.4
 
 ### Patch Changes
